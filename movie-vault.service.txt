@@ -1,0 +1,15 @@
+[Unit]
+Description=Telegram Movie Vault Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/telegram-movie-vault
+EnvironmentFile=/opt/telegram-movie-vault/.env
+ExecStart=/opt/telegram-movie-vault/.venv/bin/python bot.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
